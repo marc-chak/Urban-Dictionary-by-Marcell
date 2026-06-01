@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Slang Translator for Teachers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f5f0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            padding: 30px 35px;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #1e3c5c;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            color: #2c5a7a;
+            margin-bottom: 2rem;
+            border-left: 5px solid #ffb347;
+            padding-left: 18px;
+        }
+
+        label {
+            font-size: 1.3rem;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 8px;
+            color: #1e3c5c;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            border: 2px solid #ccc;
+            border-radius: 20px;
+            resize: vertical;
+            transition: 0.2s;
+            background: #fefcf5;
+        }
+
+        textarea:focus {
+            border-color: #ffb347;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,180,71,0.2);
+        }
+
+        button {
+            background-color: #ffb347;
+            border: none;
+            color: #1e3c5c;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 12px 32px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        button:hover {
+            background-color: #ff9f1a;
+            transform: scale(1.02);
+        }
+
+        .result-section {
+            background: #f0f4f8;
+            border-radius: 24px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+        }
+
+        .result-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3c5c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-box {
+            background: white;
+            border-radius: 18px;
+            padding: 18px 22px;
+            font-size: 1.2rem;
+            line-height: 1.45;
+            border: 1px solid #dce5ec;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .definitions {
+            background: #e9f0f5;
+            border-radius: 20px;
+            padding: 15px 22px;
+        }
+
+        .definitions h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e3c5c;
+        }
+
+        .def-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .def-list li {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 1rem;
+            border-left: 5px solid #ffb347;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .note {
+            margin-top: 20px;
+            font-style: italic;
+            color: #5a6e7c;
+            background: #fff8e7;
+            padding: 12px 18px;
+            border-radius: 28px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6c7e8e;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            button {
+                font-size: 1.2rem;
+                width: 100%;
+            }
+            .result-box {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📚 Slang → Standard English Translator</h1>
+    <div class="sub">For teachers • simple & offline</div>
+
+    <label for="inputText">✏️ Paste or type a sentence (with slang):</label>
+    <textarea id="inputText" rows="4" placeholder="Example: No cap, that test was lit but I'm dead."></textarea>
+
+    <button id="translateBtn">🔁 TRANSLATE</button>
+
+    <div class="result-section">
+        <div class="result-label">📖 STANDARD ENGLISH:</div>
+        <div id="translatedOutput" class="result-box">— translated sentence will appear here —</div>
+    </div>
+
+    <div class="result-section">
+        <div class="result-label">📝 MEANINGS OF SLANG FOUND:</div>
+        <div id="definitionsList" class="definitions">
+            <div style="color:#556b7a;">— no slang detected yet —</div>
+        </div>
+    </div>
+
+    <div class="note">
+        💡 Works offline • Large text & simple layout • You can add new slang words by editing the dictionary (see the guide).
+    </div>
+    <footer>Helping teachers understand modern student language</footer>
+</div>
+
+<script>
+    // ========================
+    // SLANG DICTIONARY (easily editable)
+    // Format: "slang term" : ["standard replacement", "short explanation"]
+    // You can add, remove, or change entries.
+    // ========================
+    const slangDict = {
+        "lit": ["very good / exciting", "‘lit’ means amazing or fun"],
+        "cap": ["lie / false", "‘no cap’ = no lie"],
+        "no cap": ["no lie / honestly", "‘no cap’ means truthfully"],
+        "capping":["lying"],
+        "dead": ["exhausted / very amused", "‘i’m dead’ can mean very tired or found something hilarious"],
+        "bet": ["okay / agreed / sure", "‘bet’ is used like ‘okay’ or ‘I agree’"],
+        "she ate": ["she did very well / performed excellently", "‘she ate’ means she succeeded impressively"],
+        "he ate": ["he did very well", "‘he ate’ = he performed great"],
+        "goat": ["greatest of all time", "G.O.A.T. = greatest of all time"],
+        "salty": ["annoyed / bitter", "‘salty’ means acting upset or resentful"],
+        "shook": ["shocked / surprised", "‘shook’ means very surprised or shaken"],
+        "vibe": ["atmosphere / good feeling", "‘vibe’ is the mood or energy"],
+        "vibes": ["atmosphere / feelings", "‘good vibes’ means positive feelings"],
+        "flex": ["show off", "‘flex’ means to brag or show off"],
+        "drip": ["stylish / cool outfit", "‘drip’ means fashionable clothing"],
+        "ratio": ["more replies than likes (social media)", "usually means people disagree with a post"],
+        "sus": ["suspicious", "short for suspicious or shady"],
+        "bussin": ["really delicious / amazing", "‘bussin’ means very tasty or great"],
+        "cringe": ["embarrassing / awkward", "‘cringe’ makes you feel second-hand embarrassment"],
+        "simp": ["someone who does too much for a crush", "‘simp’ is often used as an insult"],
+        "ghost": ["ignore / disappear", "‘to ghost’ means to stop replying without explanation"],
+        "slay": ["do something extremely well", "‘slay’ means to perform excellently"],
+        "fit": ["outfit", "‘fit’ is short for outfit"],
+        "low key": ["moderately / secretly", "‘low key’ means subtly or a little bit"],
+        "high key": ["very obvious / very much", "opposite of low key"],
+        "spill the tea": ["tell the gossip", "‘tea’ means gossip"],
+        "periodt": ["that’s final / emphatic", "used to end a statement with emphasis"],
+        "yeet": ["throw forcefully / excitement", "exclamation of excitement or to throw"],
+        "fam": ["family / close friends", "term of address for friends"],
+        "clout": ["influence / fame", "often used for attention online"],
+        "snitch": ["informant / tell on someone", "negative term for reporting"],
+        "stan": ["super fan / support obsessively", "from Eminem’s song, means an obsessive fan"],
+        "mood": ["relatable / that’s how I feel", "‘mood’ means something you strongly relate to"],
+        "extra": ["over the top / dramatic", "someone who is excessive"],
+        "rent free": ["constantly thinking about", "‘lives rent free in my head’"],
+        "wig": ["amazing / shocking", "‘wig’ expresses astonishment (my wig flew off)"],
+        "no tea no shade": ["no disrespect", "means I’m not trying to be rude"],
+        "and i oop": ["surprise / oops", "expression of surprise or minor accident"]
+    };
+
+    // Function to replace slang in a sentence (preserving punctuation and capitalisation)
+    function translateSlang(sentence) {
+        let translated = sentence;
+        const foundDefs = []; // will store {term, definition}
+        // sort keys by length (longer phrases first) to avoid partial replacements
+        const sortedTerms = Object.keys(slangDict).sort((a, b) => b.length - a.length);
+        for (let term of sortedTerms) {
+            const replacement = slangDict[term][0];
+            const explanation = slangDict[term][1];
+            // Build regex to match whole word (case insensitive), but keep original capitalisation style
+            const regex = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+            let matchFound = false;
+            translated = translated.replace(regex, (match) => {
+                matchFound = true;
+                // preserve the capitalisation of the slang term? we just replace with standard wording (lowercase usually)
+                // but to be neat, we keep replacement in lower case unless slang term was uppercase?
+                return replacement;
+            });
+            if (matchFound) {
+                // avoid duplicate term entries
+                if (!foundDefs.some(item => item.term.toLowerCase() === term.toLowerCase())) {
+                    foundDefs.push({ term: term, explanation: explanation });
+                }
+            }
+        }
+        return { translated, foundDefs };
+    }
+
+    // Function to update the UI
+    function handleTranslation() {
+        const inputElem = document.getElementById('inputText');
+        const rawText = inputElem.value.trim();
+        if (rawText === "") {
+            document.getElementById('translatedOutput').innerHTML = "— type or paste a sentence first —";
+            document.getElementById('definitionsList').innerHTML = "<div style='color:#556b7a;'>— no input —</div>";
+            return;
+        }
+
+        const { translated, foundDefs } = translateSlang(rawText);
+
+        // Show translated text
+        document.getElementById('translatedOutput').innerHTML = translated;
+
+        // Build definitions list
+        const defContainer = document.getElementById('definitionsList');
+        if (foundDefs.length === 0) {
+            defContainer.innerHTML = "<div style='color:#556b7a;'>✓ No slang recognised (or all words are standard).</div>";
+        } else {
+            let html = `<ul class="def-list">`;
+            for (let item of foundDefs) {
+                html += `<li><strong>“${item.term}”</strong> → ${item.explanation}</li>`;
+            }
+            html += `</ul>`;
+            defContainer.innerHTML = html;
+        }
+    }
+
+    // Add event listener to button
+    const btn = document.getElementById('translateBtn');
+    btn.addEventListener('click', handleTranslation);
+
+    // optional: hit Enter (Ctrl+Enter) in textarea to translate
+    const textarea = document.getElementById('inputText');
+    textarea.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'Enter') {
+            handleTranslation();
+        }
+    });
+
+    // pre‑fill example when page loads (optional)
+    window.addEventListener('load', () => {
+        textarea.value = "No cap, that test was lit but I'm dead. She ate that presentation! Don't be salty.";
+        handleTranslation();
+    });
+</script>
+</body>
+</html>
